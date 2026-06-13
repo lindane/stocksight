@@ -105,6 +105,10 @@ class GetStock:
                 logger.error("Exception: can't get stock data, trying again later, reason is %s" % e)
                 pass
 
+            if args.once:
+                logger.info("Single fetch complete (--once), exiting.")
+                break
+
             logger.info("Will get stock data again in %s sec..." % args.frequency)
             time.sleep(args.frequency)
 
@@ -121,6 +125,8 @@ if __name__ == '__main__':
                         help="Stock symbol to use, example: TSLA")
     parser.add_argument("-f", "--frequency", metavar="FREQUENCY", default=120, type=int,
                         help="How often in seconds to retrieve stock data (default: 120 sec)")
+    parser.add_argument("--once", action="store_true",
+                        help="Fetch stock data once and exit (no polling loop)")
     parser.add_argument("-v", "--verbose", action="store_true",
                         help="Increase output verbosity")
     parser.add_argument("--debug", action="store_true",
