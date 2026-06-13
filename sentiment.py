@@ -145,7 +145,7 @@ class TweetStreamListener(StreamListener):
             print("NLTK Tokens: " + str(tokens))
 
             # check for min token length
-            if len(tokens) < 5:
+            if not tokens_meet_minimum(tokens):
                 logger.info("Tweet does not contain min. number of tokens, not adding")
                 self.count_filtered+=1
                 return True
@@ -297,7 +297,7 @@ class NewsHeadlineListener:
                     print("NLTK Tokens: " + str(tokens))
 
                     # check for min token length
-                    if len(tokens) < 5:
+                    if not tokens_meet_minimum(tokens):
                         logger.info("Text does not contain min. number of tokens, not adding")
                         self.count_filtered+=1
                         continue
@@ -428,6 +428,11 @@ def clean_text_sentiment(text):
     return text
 
 
+def tokens_meet_minimum(tokens, minimum=5):
+    """Check if tokens meet the minimum length requirement."""
+    return len(tokens) >= minimum
+
+
 def get_sentiment_from_url(text, sentimentURL):
     # get sentiment from text processing website
     payload = {'text': text}
@@ -544,7 +549,7 @@ def tweeklink_sentiment_analysis(url):
         print("Tweet link nltk tokens:", tokens)
 
         # check for min token length
-        if len(tokens) < 5:
+        if not tokens_meet_minimum(tokens):
             logger.info("Tweet link does not contain min. number of tokens, not adding")
             return None
         # check ignored tokens from config
