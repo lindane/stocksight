@@ -67,6 +67,10 @@ class TweetStreamListener(StreamListener):
         self.count_filtered = 0
         self.filter_ratio = 0
 
+    def accepted_count(self):
+        """Return the number of tweets that passed filtering and were indexed."""
+        return self.count - self.count_filtered
+
     # on success
     def on_data(self, data):
         try:
