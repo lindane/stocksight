@@ -87,7 +87,7 @@ class TweetStreamListener(StreamListener):
             # grab html links from tweet
             tweet_urls = []
             if args.linksentiment:
-                tweet_urls = re.findall(r'(https?://[^\s]+)', text)
+                tweet_urls = extract_tweet_urls(text)
 
             # clean up tweet text
             textclean = clean_text(text)
@@ -407,6 +407,11 @@ def get_page_text(url):
     except requests.exceptions.RequestException as re:
         logger.warning("Exception: can't crawl web site (%s)" % re)
         pass
+
+
+def extract_tweet_urls(text):
+    """Extract http(s) URLs from tweet text."""
+    return re.findall(r'(https?://[^\s]+)', text)
 
 
 def clean_text(text):
