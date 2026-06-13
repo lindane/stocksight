@@ -336,6 +336,9 @@ class NewsHeadlineListener:
             logger.info("Will get news headlines again in %s sec..." % self.frequency)
             time.sleep(self.frequency)
 
+    def stored_headline_count(self):
+        return len(self.headlines)
+
     def get_news_headlines(self, url):
 
         latestheadlines = []
