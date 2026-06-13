@@ -381,6 +381,10 @@ class NewsHeadlineListener:
 
         return latestheadlines
 
+    def stored_headline_count(self):
+        """Return the number of headlines currently cached in self.headlines."""
+        return len(self.headlines)
+
 
 def get_page_text(url):
 
