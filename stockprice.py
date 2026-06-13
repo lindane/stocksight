@@ -34,7 +34,7 @@ es = Elasticsearch(hosts=[{'host': elasticsearch_host, 'port': elasticsearch_por
 
 class GetStock:
 
-    def get_price(self, url, symbol):
+    def get_price(self, url, symbol, once=False):
         import re
 
         while True:
@@ -105,6 +105,9 @@ class GetStock:
                 logger.error("Exception: can't get stock data, trying again later, reason is %s" % e)
                 pass
 
+            if once:
+                break
+
             logger.info("Will get stock data again in %s sec..." % args.frequency)
             time.sleep(args.frequency)
 
@@ -127,6 +130,8 @@ if __name__ == '__main__':
                         help="Debug message output")
     parser.add_argument("-q", "--quiet", action="store_true",
                         help="Run quiet with no message output")
+    parser.add_argument("--once", action="store_true",
+                        help="Run once and exit, do not loop")
     parser.add_argument("-V", "--version", action="version",
                         version="stocksight v%s" % STOCKSIGHT_VERSION,
                         help="Prints version and exits")
@@ -238,7 +243,7 @@ if __name__ == '__main__':
 
     try:
         # get stock price
-        stockprice.get_price(symbol=args.symbol, url=url)
+        stockprice.get_price(symbol=args.symbol, url=url, once=args.once)
     except Exception as e:
         logger.warning("Exception: Failed to get stock data caused by: %s" % e)
     except KeyboardInterrupt:
